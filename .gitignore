@@ -1,35 +1,10 @@
-
-# Python virtual environments
 .venv/
-venv/
-env/
-
-# Python cache
 __pycache__/
-*.py[cod]
 .pytest_cache/
-
-# C build files
+*.py[cod]
 build/
-cmake-build-*/
-*.o
-*.a
-*.dylib
+dist/
 *.so
 *.dll
-*.exe
-
-# IDE settings
-.vscode/
-.idea/
-
-# macOS
-.DS_Store
-
-# Windows
-Thumbs.db
-
-# Experiment outputs
-experiments/results/*
-!experiments/results/.gitkeep
-
+*.dylib
+*.csv
