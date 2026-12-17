@@ -7,6 +7,7 @@ from python.gui.main_window import MainWindow
 from python.gui.simulation_controller import SimulationController
 
 from python.interface.c_backend import CBackend
+from python.performance.results import BenchmarkResult
 from python.initialization.converter import prepare_random_system
 
 from python.visualization.animator import SimulationAnimator
@@ -132,9 +133,27 @@ def main():
                         str(exc),
                     )
 
-            new_controller.simulation_finished.connect(
-                setup_playback
-            )
+            def record_benchmark_result():
+                stats = new_backend.get_stats()
+                if stats.completed_steps < stats.total_steps or stats.elapsed_time <= 0:
+                    return
+                result = BenchmarkResult(
+                    num_bodies=config.num_bodies,
+                    num_steps=config.num_steps,
+                    dt=config.dt,
+                    execution_mode=config.execution_mode.name.lower(),
+                    num_threads=(config.num_threads if config.execution_mode.name.lower() == "parallel" else 1),
+                    elapsed_time=stats.elapsed_time,
+                    scheduling_strategy=config.scheduling_strategy.name.lower(),
+                    scheduling_chunk_size=config.scheduling_chunk_size,
+                    loop_strategy=config.loop_strategy.name.lower(),
+                )
+                window.performance_results.add_result(result)
+                if window.benchmark_window is not None:
+                    window.benchmark_window.refresh()
+
+            new_controller.simulation_finished.connect(record_benchmark_result)
+            new_controller.simulation_finished.connect(setup_playback)
 
         except Exception as exc:
             if new_backend is not None:

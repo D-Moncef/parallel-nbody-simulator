@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1100" viewBox="0 0 1680 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Pthread parallel execution in one N-body simulation step</title>
+  <desc id="desc">Four worker threads execute acceleration calculations in parallel, synchronize at barrier one, optionally reduce private partial accelerations, synchronize at barrier two, update bodies in parallel, and synchronize at barrier three before the next step.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,4 L0,8 z" fill="#49617f"/></marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,4 L0,8 z" fill="#3273c5"/></marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,4 L0,8 z" fill="#c28219"/></marker>
+    <style>
+      text { font-family: Segoe UI, Arial, sans-serif; fill: #18283e; }
+      .title { font-size: 34px; font-weight: 700; letter-spacing: -.3px; }
+      .subtitle { font-size: 17px; fill: #54657a; }
+      .section { font-size: 19px; font-weight: 700; }
+      .small { font-size: 14px; fill: #52647a; }
+      .tiny { font-size: 12px; fill: #607187; }
+      .laneLabel { font-size: 15px; font-weight: 700; }
+      .taskTitle { font-size: 14px; font-weight: 700; }
+      .taskText { font-size: 12px; fill: #52647a; }
+      .barrierTitle { font-size: 13px; font-weight: 700; fill: #8e3c35; }
+      .barrierText { font-size: 11px; fill: #80534f; }
+    </style>
+  </defs>
+
+  <rect width="1680" height="1100" fill="#f4f7fb"/>
+  <rect x="36" y="32" width="1608" height="1036" rx="24" fill="#ffffff" stroke="#dce5ef" stroke-width="2"/>
+
+  <text x="76" y="96" class="title">Parallel execution of one N-body simulation step</text>
+  <text x="76" y="129" class="subtitle">Persistent Pthreads workers process independent portions of each phase; barriers preserve the required order.</text>
+
+  <!-- phase headings -->
+  <rect x="247" y="163" width="336" height="66" rx="13" fill="#eaf2ff" stroke="#c8daf5"/>
+  <circle cx="276" cy="196" r="16" fill="#3273c5"/><text x="276" y="201" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text>
+  <text x="302" y="194" class="section">Acceleration phase</text>
+  <text x="302" y="215" class="tiny">Workers calculate assigned interactions</text>
+
+  <rect x="686" y="163" width="277" height="66" rx="13" fill="#fff5df" stroke="#f0dba9"/>
+  <circle cx="715" cy="196" r="16" fill="#c28219"/><text x="715" y="201" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">↻</text>
+  <text x="741" y="194" class="section">Reduction</text>
+  <text x="741" y="215" class="tiny">Inner / collapsed strategies only</text>
+
+  <rect x="1066" y="163" width="336" height="66" rx="13" fill="#e9f7f1" stroke="#c6e8d8"/>
+  <circle cx="1095" cy="196" r="16" fill="#27815f"/><text x="1095" y="201" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">2</text>
+  <text x="1121" y="194" class="section">Body update phase</text>
+  <text x="1121" y="215" class="tiny">Workers update positions and velocities</text>
+
+  <!-- coordinator -->
+  <rect x="78" y="249" width="145" height="72" rx="13" fill="#eef1f6" stroke="#d7dfe9"/>
+  <text x="150" y="278" text-anchor="middle" class="taskTitle">Run thread</text>
+  <text x="150" y="300" text-anchor="middle" class="taskText">dispatches step work</text>
+  <path d="M223 285 H239 V356" fill="none" stroke="#49617f" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="78" y="347" class="tiny">Pthreads workers</text>
+
+  <!-- worker lanes -->
+  <rect x="78" y="365" width="1524" height="83" rx="12" fill="#f8faff" stroke="#e5ebf3"/>
+  <rect x="78" y="462" width="1524" height="83" rx="12" fill="#f8faff" stroke="#e5ebf3"/>
+  <rect x="78" y="559" width="1524" height="83" rx="12" fill="#f8faff" stroke="#e5ebf3"/>
+  <rect x="78" y="656" width="1524" height="83" rx="12" fill="#f8faff" stroke="#e5ebf3"/>
+
+  <g class="laneLabel" text-anchor="middle">
+    <circle cx="119" cy="406" r="23" fill="#e5efff"/><text x="119" y="411">T0</text>
+    <circle cx="119" cy="503" r="23" fill="#e5efff"/><text x="119" y="508">T1</text>
+    <circle cx="119" cy="600" r="23" fill="#e5efff"/><text x="119" y="605">T2</text>
+    <circle cx="119" cy="697" r="23" fill="#e5efff"/><text x="119" y="702">T3</text>
+  </g>
+
+  <!-- phase 1 parallel task cards -->
+  <g>
+    <rect x="247" y="380" width="336" height="53" rx="10" fill="#fff" stroke="#b9d0f3" stroke-width="1.5"/>
+    <rect x="247" y="477" width="336" height="53" rx="10" fill="#fff" stroke="#b9d0f3" stroke-width="1.5"/>
+    <rect x="247" y="574" width="336" height="53" rx="10" fill="#fff" stroke="#b9d0f3" stroke-width="1.5"/>
+    <rect x="247" y="671" width="336" height="53" rx="10" fill="#fff" stroke="#b9d0f3" stroke-width="1.5"/>
+    <g text-anchor="middle">
+      <text x="415" y="403" class="taskTitle">Compute assigned interactions</text><text x="415" y="422" class="taskText">own body range or pair range</text>
+      <text x="415" y="500" class="taskTitle">Compute assigned interactions</text><text x="415" y="519" class="taskText">own body range or pair range</text>
+      <text x="415" y="597" class="taskTitle">Compute assigned interactions</text><text x="415" y="616" class="taskText">own body range or pair range</text>
+      <text x="415" y="694" class="taskTitle">Compute assigned interactions</text><text x="415" y="713" class="taskText">own body range or pair range</text>
+    </g>
+  </g>
+
+  <!-- barrier 1 -->
+  <rect x="607" y="352" width="58" height="407" rx="15" fill="#fff0ee" stroke="#e8b8b2" stroke-width="1.5"/>
+  <line x1="636" y1="370" x2="636" y2="741" stroke="#d98a81" stroke-width="2" stroke-dasharray="5 7"/>
+  <text x="636" y="331" text-anchor="middle" class="barrierTitle">BARRIER 1</text>
+  <text x="636" y="778" text-anchor="middle" class="barrierText">all acceleration</text>
+  <text x="636" y="794" text-anchor="middle" class="barrierText">work is done</text>
+
+  <!-- arrows to barrier 1 -->
+  <g stroke="#49617f" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M583 406 H604"/><path d="M583 503 H604"/><path d="M583 600 H604"/><path d="M583 697 H604"/>
+  </g>
+
+  <!-- reduction cards -->
+  <g>
+    <rect x="686" y="380" width="277" height="53" rx="10" fill="#fffaf0" stroke="#eed59c" stroke-width="1.5"/>
+    <rect x="686" y="477" width="277" height="53" rx="10" fill="#fffaf0" stroke="#eed59c" stroke-width="1.5"/>
+    <rect x="686" y="574" width="277" height="53" rx="10" fill="#fffaf0" stroke="#eed59c" stroke-width="1.5"/>
+    <rect x="686" y="671" width="277" height="53" rx="10" fill="#fffaf0" stroke="#eed59c" stroke-width="1.5"/>
+    <g text-anchor="middle">
+      <text x="824" y="403" class="taskTitle">Sum private partials</text><text x="824" y="422" class="taskText">for assigned target bodies</text>
+      <text x="824" y="500" class="taskTitle">Sum private partials</text><text x="824" y="519" class="taskText">for assigned target bodies</text>
+      <text x="824" y="597" class="taskTitle">Sum private partials</text><text x="824" y="616" class="taskText">for assigned target bodies</text>
+      <text x="824" y="694" class="taskTitle">Sum private partials</text><text x="824" y="713" class="taskText">for assigned target bodies</text>
+    </g>
+  </g>
+  <g stroke="#c28219" stroke-width="2" fill="none" marker-end="url(#arrowAmber)">
+    <path d="M665 406 H683"/><path d="M665 503 H683"/><path d="M665 600 H683"/><path d="M665 697 H683"/>
+  </g>
+
+  <!-- barrier 2 -->
+  <rect x="986" y="352" width="58" height="407" rx="15" fill="#fff0ee" stroke="#e8b8b2" stroke-width="1.5"/>
+  <line x1="1015" y1="370" x2="1015" y2="741" stroke="#d98a81" stroke-width="2" stroke-dasharray="5 7"/>
+  <text x="1015" y="331" text-anchor="middle" class="barrierTitle">BARRIER 2</text>
+  <text x="1015" y="778" text-anchor="middle" class="barrierText">reduction complete;</text>
+  <text x="1015" y="794" text-anchor="middle" class="barrierText">ready to update</text>
+  <g stroke="#c28219" stroke-width="2" fill="none" marker-end="url(#arrowAmber)">
+    <path d="M963 406 H983"/><path d="M963 503 H983"/><path d="M963 600 H983"/><path d="M963 697 H983"/>
+  </g>
+
+  <!-- phase 2 cards -->
+  <g>
+    <rect x="1066" y="380" width="336" height="53" rx="10" fill="#fff" stroke="#b8e1cf" stroke-width="1.5"/>
+    <rect x="1066" y="477" width="336" height="53" rx="10" fill="#fff" stroke="#b8e1cf" stroke-width="1.5"/>
+    <rect x="1066" y="574" width="336" height="53" rx="10" fill="#fff" stroke="#b8e1cf" stroke-width="1.5"/>
+    <rect x="1066" y="671" width="336" height="53" rx="10" fill="#fff" stroke="#b8e1cf" stroke-width="1.5"/>
+    <g text-anchor="middle">
+      <text x="1234" y="403" class="taskTitle">Update assigned bodies</text><text x="1234" y="422" class="taskText">position and velocity</text>
+      <text x="1234" y="500" class="taskTitle">Update assigned bodies</text><text x="1234" y="519" class="taskText">position and velocity</text>
+      <text x="1234" y="597" class="taskTitle">Update assigned bodies</text><text x="1234" y="616" class="taskText">position and velocity</text>
+      <text x="1234" y="694" class="taskTitle">Update assigned bodies</text><text x="1234" y="713" class="taskText">position and velocity</text>
+    </g>
+  </g>
+  <g stroke="#3273c5" stroke-width="2" fill="none" marker-end="url(#arrowBlue)">
+    <path d="M1044 406 H1063"/><path d="M1044 503 H1063"/><path d="M1044 600 H1063"/><path d="M1044 697 H1063"/>
+  </g>
+
+  <!-- barrier 3 -->
+  <rect x="1425" y="352" width="58" height="407" rx="15" fill="#fff0ee" stroke="#e8b8b2" stroke-width="1.5"/>
+  <line x1="1454" y1="370" x2="1454" y2="741" stroke="#d98a81" stroke-width="2" stroke-dasharray="5 7"/>
+  <text x="1454" y="331" text-anchor="middle" class="barrierTitle">BARRIER 3</text>
+  <text x="1454" y="778" text-anchor="middle" class="barrierText">all updates finish</text>
+  <text x="1454" y="794" text-anchor="middle" class="barrierText">before next step</text>
+  <g stroke="#3273c5" stroke-width="2" fill="none" marker-end="url(#arrowBlue)">
+    <path d="M1402 406 H1422"/><path d="M1402 503 H1422"/><path d="M1402 600 H1422"/><path d="M1402 697 H1422"/>
+  </g>
+  <path d="M1483 555 H1531 V285 H1503" fill="none" stroke="#49617f" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1543" y="465" class="tiny" transform="rotate(90 1543 465)">next simulation step</text>
+
+  <!-- footer explanations -->
+  <rect x="78" y="842" width="738" height="151" rx="15" fill="#f4f8ff" stroke="#d9e5f5"/>
+  <text x="104" y="878" class="section">Loop strategy changes Phase 1 work</text>
+  <text x="104" y="909" class="small"><tspan font-weight="700">Outer:</tspan> partition target bodies; each worker writes its own acceleration entries.</text>
+  <text x="104" y="936" class="small"><tspan font-weight="700">Inner:</tspan> partition source bodies; workers accumulate into private partial arrays.</text>
+  <text x="104" y="963" class="small"><tspan font-weight="700">Collapsed:</tspan> partition the flattened N × N body-pair iteration space.</text>
+
+  <rect x="836" y="842" width="766" height="151" rx="15" fill="#fff9ec" stroke="#f0dfb9"/>
+  <text x="862" y="878" class="section">Why the barriers matter</text>
+  <text x="862" y="909" class="small">Barrier 1 prevents reduction or updates from starting before acceleration work is done.</text>
+  <text x="862" y="936" class="small">Barrier 2 ensures reduction and shared work-index reset finish before body updates.</text>
+  <text x="862" y="963" class="small">Barrier 3 ensures the full step is complete before any worker starts the next one.</text>
+
+  <text x="78" y="1032" class="tiny">OUTER skips the reduction; Barrier 2 remains so workers begin the update phase together.</text>
+  <text x="1602" y="1032" text-anchor="end" class="tiny">Illustration: 4 workers shown; the design supports P workers</text>
+</svg>

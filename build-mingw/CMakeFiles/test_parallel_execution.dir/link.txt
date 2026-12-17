@@ -1,0 +1,3 @@
+"C:\Program Files\CMake\bin\cmake.exe" -E rm -f CMakeFiles\test_parallel_execution.dir/objects.a
+"C:\Program Files\CodeBlocks\MinGW\bin\ar.exe" qc CMakeFiles\test_parallel_execution.dir/objects.a @CMakeFiles\test_parallel_execution.dir\objects1.rsp
+"C:\Program Files\CodeBlocks\MinGW\bin\gcc.exe" -Wl,--whole-archive CMakeFiles\test_parallel_execution.dir/objects.a -Wl,--no-whole-archive -o test_parallel_execution.exe -Wl,--out-implib,libtest_parallel_execution.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\test_parallel_execution.dir\linkLibs.rsp

@@ -1,0 +1,3 @@
+"C:\Program Files\CMake\bin\cmake.exe" -E rm -f CMakeFiles\nbody.dir/objects.a
+"C:\Program Files\CodeBlocks\MinGW\bin\ar.exe" qc CMakeFiles\nbody.dir/objects.a @CMakeFiles\nbody.dir\objects1.rsp
+"C:\Program Files\CodeBlocks\MinGW\bin\gcc.exe" -shared -o libnbody.dll -Wl,--out-implib,libnbody.dll.a -Wl,--major-image-version,0,--minor-image-version,0 -Wl,--whole-archive CMakeFiles\nbody.dir/objects.a -Wl,--no-whole-archive @CMakeFiles\nbody.dir\linkLibs.rsp

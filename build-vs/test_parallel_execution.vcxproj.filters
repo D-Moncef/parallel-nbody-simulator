@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\KING LOOP\Desktop\parallel-nbody-simulator-github\engine\tests\test_parallel_execution.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\KING LOOP\Desktop\parallel-nbody-simulator-github\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{72108ABE-FB78-341F-8173-2D8BD21F6534}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

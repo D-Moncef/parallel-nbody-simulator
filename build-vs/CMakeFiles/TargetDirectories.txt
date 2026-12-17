@@ -1,0 +1,11 @@
+C:/Users/KING LOOP/Desktop/parallel-nbody-simulator-github/build-vs/CMakeFiles/nbody.dir
+C:/Users/KING LOOP/Desktop/parallel-nbody-simulator-github/build-vs/CMakeFiles/test_sequential.dir
+C:/Users/KING LOOP/Desktop/parallel-nbody-simulator-github/build-vs/CMakeFiles/test_public_api.dir
+C:/Users/KING LOOP/Desktop/parallel-nbody-simulator-github/build-vs/CMakeFiles/test_history.dir
+C:/Users/KING LOOP/Desktop/parallel-nbody-simulator-github/build-vs/CMakeFiles/test_synchronization.dir
+C:/Users/KING LOOP/Desktop/parallel-nbody-simulator-github/build-vs/CMakeFiles/test_parallel_initialization.dir
+C:/Users/KING LOOP/Desktop/parallel-nbody-simulator-github/build-vs/CMakeFiles/test_parallel_execution.dir
+C:/Users/KING LOOP/Desktop/parallel-nbody-simulator-github/build-vs/CMakeFiles/test_parallel_scalability.dir
+C:/Users/KING LOOP/Desktop/parallel-nbody-simulator-github/build-vs/CMakeFiles/test_lifecycle.dir
+C:/Users/KING LOOP/Desktop/parallel-nbody-simulator-github/build-vs/CMakeFiles/ALL_BUILD.dir
+C:/Users/KING LOOP/Desktop/parallel-nbody-simulator-github/build-vs/CMakeFiles/ZERO_CHECK.dir
